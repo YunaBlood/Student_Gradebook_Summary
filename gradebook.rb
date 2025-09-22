@@ -8,14 +8,13 @@ def gradebook_summary()
     number_student = gets.chomp.to_i
 
     student_hash = {}
-    letter_grade = ""
 
     if number_student == ""
       puts "Give number instead of string"
-      return gradebook_summary
+      number_student
     elsif number_student <= 0
         puts "Give positive number"
-        return gradebook_summary
+        number_student
     end
 
 
@@ -25,12 +24,19 @@ def gradebook_summary()
     #Ask the user Store the name of student inside an hash
     #Ask the user and Store the grade of the student inside an array
     while number_student > 0
-        puts "What the student name ?"
+        puts "Enter name of student ?"
         student_name = gets.chomp
+        while student_name.strip.empty? || student_hash.key?(student_name)
+          puts "Invalid or duplicate name. Please enter a valid, unique student name:"
+          student_name = gets.chomp
+        end
 
         puts "Enter grade for #{student_name} (comma-separated)"
         student_grade = gets.chomp.split(',').map(&:to_i)
-
+        until student_grade.all? {|grade| grade.between?(0,100)}
+            puts "You entered #{student_grade} please enter a number between 0 and 100"
+            student_grade = gets.chomp.split(',').map(&:to_i)
+        end
         student_hash[student_name] = student_grade
 
         number_student -=1
@@ -43,8 +49,10 @@ def gradebook_summary()
     #6.Based on the average give a letter with a if statement
     #if grade < 100 && grade > 90 assign a to the variable for the letter grade
     #7.print the report with all the information student,grade-list, average,letter grade
-    student_hash.each do |name, grades|
-      average = grades.sum.to_f / grades.size
+    puts "--- Gradebook Summary ---"
+    student_hash.sort_by {|_, grades| -(grades.sum.to_f / grades.size)}.each do |name, grades|
+        average = grades.sum.to_f / grades.size
+        letter_grade = ""
         if average.between?(90,100)
             letter_grade = "A"
         elsif average.between?(80,89)
@@ -56,8 +64,13 @@ def gradebook_summary()
         else
             letter_grade = "F"
         end
+        puts "\n"
+        puts "Name: #{name}"
+        puts "Grades: #{grades}"
+        puts "Average: #{average.round(2)}"
+        puts "Letter Grade: #{letter_grade}"
+        puts "\n"
     end
-
 end
 
 gradebook_summary()
