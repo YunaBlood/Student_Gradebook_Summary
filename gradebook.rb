@@ -6,7 +6,10 @@ def gradebook_summary()
     #2. Ask the teacher how many student store this value
     puts "Enter number of student: "
     number_student = gets.chomp.to_i
+
     student_hash = {}
+    letter_grade = ""
+
     if number_student == ""
       puts "Give number instead of string"
       return gradebook_summary
@@ -24,30 +27,40 @@ def gradebook_summary()
     while number_student > 0
         puts "What the student name ?"
         student_name = gets.chomp
-        p student_name
+
         puts "Enter grade for #{student_name} (comma-separated)"
         student_grade = gets.chomp.split(',').map(&:to_i)
-        p student_grade
+
         student_hash[student_name] = student_grade
+
         number_student -=1
     end
-    p student_hash
     # p grade_student
     # print grade_student
     # print name_student
     #if student given advance the program.
 
+    #6.Based on the average give a letter with a if statement
+    #if grade < 100 && grade > 90 assign a to the variable for the letter grade
+    #7.print the report with all the information student,grade-list, average,letter grade
+    student_hash.each do |name, grades|
+      average = grades.sum.to_f / grades.size
+        if average.between?(90,100)
+            letter_grade = "A"
+        elsif average.between?(80,89)
+            letter_grade = "B"
+        elsif average.between?(70,79)
+            letter_grade = "C"
+        elsif average.between?(60,69)
+            letter_grade = "D"
+        else
+            letter_grade = "F"
+        end
+    end
 
 end
 
 gradebook_summary()
-#4. After storing it should make an average grade based on the grade given.
-# Average the grade inside the array
-#5. Make a variable for the letter grade
-# In function of the result of the grade should assign a letter
-#6.Based on the average give a letter with a if statement
-#if grade < 100 && grade > 90 assign a to the variable for the letter grade
-#7.print the report with all the information student,grade-list, average,letter grade
 
 
 # ✅ Requirements:
