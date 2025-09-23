@@ -4,18 +4,19 @@
 #1. make a method gradebook_summary
 def gradebook_summary()
     #2. Ask the teacher how many student store this value
-    puts "Enter number of student: "
-    number_student = gets.chomp.to_i
+    number_student = nil
 
+      loop do
+        puts "Enter number of student: "
+        input = gets.chomp
+        if input.match?(/\A\d+\z/) && input.to_i > 0
+          number_student = input.to_i
+          break
+        else
+        puts "Invalid input. PLease enter a positive whole number."
+        end
+      end
     student_hash = {}
-
-    if number_student == ""
-      puts "Give number instead of string"
-      number_student
-    elsif number_student <= 0
-        puts "Give positive number"
-        number_student
-    end
 
 
     #3.If number_student == 0. Puts no student given.
