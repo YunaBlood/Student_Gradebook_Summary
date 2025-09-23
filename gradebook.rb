@@ -17,6 +17,8 @@ def gradebook_summary()
         end
       end
     student_hash = {}
+    student_name = ""
+    student_grade = []
 
 
     #3.If number_student == 0. Puts no student given.
@@ -25,15 +27,23 @@ def gradebook_summary()
     #Ask the user Store the name of student inside an hash
     #Ask the user and Store the grade of the student inside an array
     while number_student > 0
-        puts "Enter name of student ?"
-        student_name = gets.chomp
-        while student_name.strip.empty? || student_hash.key?(student_name)
+        loop do
+          if student_name.strip.empty?
+            puts "Name cannot be empty"
+          elsif student_name.match?(/\d/)
+            puts "Name cannot contain  numbers."
+          elsif student_hash.key?(student_name)
+            puts "Student name already exists. Please enter a unique name"
+          else
+            break
+          end
+          puts "Enter name of student #{student_hash.size + 1}:"
+          student_name = gets.chomp.strip
           puts "Invalid or duplicate name. Please enter a valid, unique student name:"
-          student_name = gets.chomp
         end
 
         puts "Enter grade for #{student_name} (comma-separated)"
-        student_grade = gets.chomp.split(',').map(&:to_i)
+        student_grade = gets.chomp.split(',').map(&:strip).map(&:to_i)
         until student_grade.all? {|grade| grade.between?(0,100)}
             puts "You entered #{student_grade} please enter a number between 0 and 100"
             student_grade = gets.chomp.split(',').map(&:to_i)
