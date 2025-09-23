@@ -26,31 +26,41 @@ def gradebook_summary()
     #Use the number given by number_student as a condition for the loop
     #Ask the user Store the name of student inside an hash
     #Ask the user and Store the grade of the student inside an array
-    while number_student > 0
-        loop do
-          if student_name.strip.empty?
-            puts "Name cannot be empty"
-          elsif student_name.match?(/\d/)
-            puts "Name cannot contain  numbers."
-          elsif student_hash.key?(student_name)
-            puts "Student name already exists. Please enter a unique name"
-          else
-            break
-          end
-          puts "Enter name of student #{student_hash.size + 1}:"
-          student_name = gets.chomp.strip
-          puts "Invalid or duplicate name. Please enter a valid, unique student name:"
-        end
 
+
+    number_student.times do
+      loop do
+        puts "Enter name of student #{student_hash.size + 1}:"
+        student_name = gets.chomp.strip
+        if student_name.strip.empty?
+          puts "Name cannot be empty"
+        elsif student_name.match?(/\d/)
+          puts "Name cannot contain  numbers."
+        elsif student_hash.key?(student_name)
+          puts "Student name already exists. Please enter a unique name"
+        else
+          break
+        end
+      end
+
+      loop do
         puts "Enter grade for #{student_name} (comma-separated)"
-        student_grade = gets.chomp.split(',').map(&:strip).map(&:to_i)
-        until student_grade.all? {|grade| grade.between?(0,100)}
-            puts "You entered #{student_grade} please enter a number between 0 and 100"
-            student_grade = gets.chomp.split(',').map(&:to_i)
-        end
-        student_hash[student_name] = student_grade
+        input = gets.chomp
 
-        number_student -=1
+        if input.match?(/\A[\d\s,]+\z/)
+          student_grade = input.split(',').map(&:strip).map(&:to_i)
+
+          if student_grade.all? {|grade| grade.between?(0,100)}
+            break
+          else
+            puts "All grades must be between 0 and 100"
+          end
+        else
+          puts "Invalid format. Please enter only numbers separated by commas."
+        end
+      end
+      student_hash[student_name] = student_grade
+
     end
     # p grade_student
     # print grade_student
